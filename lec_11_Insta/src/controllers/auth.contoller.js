@@ -33,7 +33,7 @@ export const registerController = async (req, res) => {
     const refreshToken = generateToken(newUser._id, "1d");
 
     res.cookie("accessToken", accessToken, {
-      httpOnly: true,
+      httpOnly: true, 
       maxAge: 15 * 60 * 60 * 1000,
     });
 
