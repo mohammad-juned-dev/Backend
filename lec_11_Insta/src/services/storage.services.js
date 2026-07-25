@@ -10,11 +10,12 @@ const storageInstance = new ImageKit({
     urlEndpoint : process.env.IK_URL
 })
 
-export const sendfiles = async (file ,filename)=>{
+export const sendfiles = async (file ,fileName)=>{
 let obj ={
     file,
-    filename,
+    fileName,
     folder :"Insta",
 };
 return await storageInstance.upload(obj);
 }
+

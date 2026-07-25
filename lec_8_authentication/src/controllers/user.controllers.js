@@ -3,6 +3,8 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import env from "dotenv";
 import "dotenv/config"
+
+
 const registerController = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -65,6 +67,7 @@ const loginController = async (req, res) => {
     }
 
     const comparePass = bcrypt.compareSync(password, user.password);
+    
     if (!comparePass) {
       return res.status(404).json({
         success: false,

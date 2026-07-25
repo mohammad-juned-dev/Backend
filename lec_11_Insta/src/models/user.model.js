@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import bcrypt from "bcrypt"
+import bcrypt, { compare } from "bcrypt"
 
 const UserSchema = new mongoose.Schema({
   username: {
@@ -70,9 +70,9 @@ const UserSchema = new mongoose.Schema({
   profile_pic :{
     type :String
   },
-  saver :[
+  saves :[
     {
-        type : mongoose.Schema.Types.ObjectID,
+        type : mongoose.Schema.Types.ObjectId,
         ref : "posts"
     }
   ]
@@ -82,8 +82,12 @@ const UserSchema = new mongoose.Schema({
 );
 
 UserSchema.pre("save", function(){
-  this.password = bcrypt.hashSync(this.password , 10);
+  this.password =  bcrypt.hashSync(this.password , 10);
 })
+
+UserSchema.methods.comparePass =  function (password){
+  return  bcrypt.compareSync(password , this.password);
+}
 
 const Usermodel = mongoose.model("users" , UserSchema)
 export default Usermodel;
